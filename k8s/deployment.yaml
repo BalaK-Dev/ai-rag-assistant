@@ -1,0 +1,27 @@
+# Example deployment: build and publish the image, then replace the image reference.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-rag-assistant
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ai-rag-assistant
+  template:
+    metadata:
+      labels:
+        app: ai-rag-assistant
+    spec:
+      containers:
+        - name: app
+          image: ai-rag-assistant:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 1Gi
